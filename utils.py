@@ -42,3 +42,18 @@ def solve_LQR(x0, A, B, w, K, F, S, b_f, b_p, q, r, n, m, N):
         x[t+1] = A[t] @ x[t] + B[t] @ u[t] + w[t]
 
     return x, u
+
+def compute_cost2go(x_ref, u_ref, dh, Q, R, N=1000):
+    A_eq, B_eq = dh(x_ref, u_ref)
+    d = [np.zeros(A_eq.shape[0])] * N
+    A = [A_eq] * N
+    B = [B_eq] * N
+    _, _, _, _, _, P = solve_riccati(A, B, d, Q, R, Q, N)
+    return P
+
+def wrap_angle(th):
+    if th > 0:
+        while th > np.pi: th -= 2 * np.pi
+    else:
+        while th < -np.pi: th += 2 * np.pi
+    return th

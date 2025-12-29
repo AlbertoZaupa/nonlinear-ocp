@@ -31,17 +31,19 @@ def drk4(f, dfdx, dfdu, x, u, n, dt):
 
 
 if __name__ == '__main__':
-    from acrobot import *
+    import dp
+    dp.init_acrobot()
+
     dt = 0.01
-    h = lambda x, u: rk4(f, x, u, dt)
-    dh = lambda x, u: drk4(f, dfdx, dfdu, x, u, n, dt)
+    h = lambda x, u: rk4(dp.f, x, u, dt)
+    dh = lambda x, u: drk4(dp.f, dp.dfdx, dp.dfdu, x, u, dp.n, dt)
 
     t = 1e-4
     for i in range(1000):
-        x = np.random.randn(n)
-        u = np.random.randn(m)
-        vx = np.random.randn(n)
-        vu = np.random.randn(m)
+        x = np.random.randn(dp.n)
+        u = np.random.randn(dp.m)
+        vx = np.random.randn(dp.n)
+        vu = np.random.randn(dp.m)
 
         dhdx_num = (h(x + t*vx, u) - h(x - t*vx, u)) / t / 2
         dhdu_num = (h(x, u + t*vu) - h(x, u - t*vu)) / t / 2

@@ -1,7 +1,7 @@
 from utils import *
 
 
-def solve(x_traj, u_traj, q, r, Q, R, P, h, dh, n, m, N, gamma, tol, max_iter):
+def solve(x_traj, u_traj, q, r, Q, R, P, h, dh, n, m, N, gamma, tol, max_iter, verbose=True):
     iter = max_iter
     dx0 = np.zeros(n)
     J_hist = [evaluate_objective(x_traj, u_traj, Q, R, P, q, r, n, m, N)]
@@ -15,6 +15,7 @@ def solve(x_traj, u_traj, q, r, Q, R, P, h, dh, n, m, N, gamma, tol, max_iter):
         project(x_traj, u_traj, h, N)
         
         J_eval = evaluate_objective(x_traj, u_traj, Q, R, P, q, r, n, m, N)
+        if verbose: print(f"Iteration {k}, J = {J_eval:.3f}")
         if abs(J_eval - J_hist[-1]) < tol:
             iter = k
             break
